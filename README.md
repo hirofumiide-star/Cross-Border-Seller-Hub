@@ -6,9 +6,12 @@ We build Shopify storefronts for Japanese tea and regional food producers and co
 
 The first pilot takes **Japanese tea to Taiwan**. It tests paid website development, a fee for running group buys, and a recurring service for improving sales.
 
+The product connects retailer order records, campaign qualification, broker handoff, and producer feedback. The pilot measures decision accuracy, coordination effort, and contribution against the existing spreadsheet workflow. See the [Commerce AX product specification](docs/commerce-ax-spec.md).
+
 | Document | What it covers |
 | --- | --- |
 | [Business plan](docs/business-plan.md) | Target customers, three revenue streams, Taiwan group-buy operations, unit economics, and the 90-day pilot |
+| [Commerce AX product specification](docs/commerce-ax-spec.md) | Campaign decisions, ownership, evidence, and implementation order |
 | [Broker portal MVP and operating-model review](docs/broker-portal-mvp.md) | Importer mandate, document handoff, broker actions, and prerequisites for a live Taiwan pilot |
 | [Operating model and partner roles](docs/operating-model.md) | Recruitment and ordering, consolidated international shipping, individual delivery in Taiwan, and payments |
 | [Website development and subsidies](docs/website-service-and-subsidies.md) | Package pricing, program eligibility, and work before and after a grant award |
