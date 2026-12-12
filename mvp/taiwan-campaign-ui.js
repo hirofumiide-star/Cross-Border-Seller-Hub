@@ -9,6 +9,17 @@
   }).format;
   const displayTime = value => taipeiTime(Date.parse(value)) + ' Taipei';
   const state = { campaign: { result: null, error: '' }, intake: { result: null, error: '' } };
+  const csvDraft = { open: false, values: {}, error: '' };
+  const csvFields = [
+    ['campaignId', 'Campaign ID', 'text', 'maxlength="60"'],
+    ['sku', 'SKU', 'text', 'maxlength="60"'],
+    ['cutoffLocal', 'Cutoff (Taipei time)', 'datetime-local', ''],
+    ['minimumBuyers', 'Minimum buyers', 'number', 'min="1" max="5000" step="1"'],
+    ['supplierMinimumSets', 'Supplier minimum sets', 'number', 'min="1" max="500000" step="1"'],
+    ['priceTwd', 'Retail price per set (TWD)', 'number', 'min="1" max="1000000" step="1"'],
+    ['variableCostTwd', 'Variable cost per set (TWD)', 'number', 'min="0" max="1000000" step="1"'],
+    ['fixedCostTwd', 'Fixed costs (TWD)', 'number', 'min="0" max="1000000000" step="1"']
+  ];
 
   const statuses = {
     open: ['Before cutoff', 'Review the provisional totals. Use a new snapshot at or after cutoff to decide the campaign.'],
@@ -16,13 +27,40 @@
     shortfall: ['Below requirements', 'Review the unmet checks with the retailer. The retailer handles refunds under the campaign terms.']
   };
 
-  function exportJson(data, filename) {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+  function downloadFile(contents, filename, type) {
+    const url = URL.createObjectURL(new Blob([contents], { type }));
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportJson(data, filename) {
+    downloadFile(JSON.stringify(data, null, 2) + '\n', filename, 'application/json');
+  }
+
+  function csvUpload() {
+    return `<details class="fulfillment-identifiers" id="campaign-csv"${csvDraft.open ? ' open' : ''}>
+      <summary>Retailer orders CSV</summary>
+      <p class="sub" id="campaign-csv-help">Use one redacted file for the whole campaign, covering all organizers at the same snapshot time.
+        Enter the cutoff in Taipei time. The snapshot time comes from the CSV.</p>
+      <form id="campaign-csv-form" aria-describedby="campaign-csv-help">
+        <div class="broker-code-inputs">
+          ${csvFields.map(([name, label, type, attributes]) =>
+            `<label>${label}<input name="${name}" type="${type}" ${attributes} required></label>`).join('')}
+        </div>
+        <div class="store-controls fulfillment-upload">
+          <label for="campaign-csv-file">Retailer orders CSV file</label>
+          <input type="file" id="campaign-csv-file" accept=".csv,text/csv" aria-describedby="campaign-csv-help campaign-csv-error" required>
+        </div>
+        <p class="fulfillment-error" id="campaign-csv-error" role="alert">${csvDraft.error}</p>
+        <div class="row-actions">
+          <button class="button primary" type="submit">Import retailer orders</button>
+          <button class="button" type="button" id="campaign-csv-template">Download CSV template</button>
+        </div>
+      </form>
+    </details>`;
   }
 
   function upload(view) {
@@ -44,7 +82,7 @@
           <button type="button" class="button" id="campaign-sample">Load qualifying sample</button>
           <button type="button" class="button" id="campaign-shortfall">Load shortfall sample</button>
           <button type="button" class="button" id="campaign-template">Download sample snapshot JSON</button>
-        </div>` : '<p class="sub"><a href="#campaign">Open Taiwan campaigns</a></p>'}
+        </div>${csvUpload()}` : '<p class="sub"><a href="#campaign">Open Taiwan campaigns</a></p>'}
       </div>
     </section>`;
   }
@@ -133,38 +171,84 @@
     const validate = view === 'campaign' ? reconcile : readHandoff;
     let selection = 0;
 
-    function update(result, error = '') {
+    function update(result, error = '', focus = result ? '#campaign-result' : '#campaign-file') {
+      selection++;
       state[view] = { result, error };
       rerender();
-      root.querySelector(result ? '#campaign-result' : '#campaign-file')?.focus();
+      root.querySelector(focus)?.focus();
     }
 
-    fileInput.addEventListener('change', async () => {
-      const file = fileInput.files[0];
-      if (!file) return;
+    async function importFile(file, format, decode, reject) {
       const selected = ++selection;
       root.querySelector('#campaign-download')?.setAttribute('disabled', '');
-      if (file.size > 2 * 1024 * 1024) return update(null, 'Choose a JSON file of 2 MB or less.');
-      let data;
+      if (file.size > 2 * 1024 * 1024) return reject('Choose a ' + format + ' file of 2 MiB or less.');
+      let contents;
       try {
-        data = JSON.parse(await file.text());
+        contents = await file.text();
       } catch {
-        if (fileInput.isConnected && selected === selection) update(null, 'Could not read the JSON file.');
+        if (fileInput.isConnected && selected === selection) reject('Could not read the ' + format + ' file.');
         return;
       }
       if (!fileInput.isConnected || selected !== selection) return;
       let result;
       try {
-        result = validate(data);
+        result = decode(contents);
       } catch (error) {
-        return update(null, error.message);
+        return reject(error.message);
       }
+      if (view === 'campaign') csvDraft.error = '';
       update(result);
+    }
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      if (view === 'campaign') csvDraft.error = '';
+      await importFile(file, 'JSON', contents => {
+        let data;
+        try {
+          data = JSON.parse(contents);
+        } catch {
+          throw new Error('Could not read the JSON file.');
+        }
+        return validate(data);
+      }, error => update(null, error));
     });
 
-    root.querySelector('#campaign-clear')?.addEventListener('click', () => update(null));
-    root.querySelector('#campaign-sample')?.addEventListener('click', () => update(reconcile(sample())));
-    root.querySelector('#campaign-shortfall')?.addEventListener('click', () => update(reconcile(sample(true))));
+    const details = root.querySelector('#campaign-csv');
+    const csvForm = root.querySelector('#campaign-csv-form');
+    if (details && csvForm) {
+      const csvFile = root.querySelector('#campaign-csv-file');
+      const csvInputs = csvFields.map(([name]) => csvForm.elements.namedItem(name));
+      for (const input of csvInputs) input.value = csvDraft.values[input.name] ?? '';
+      const readValues = () => Object.fromEntries(csvInputs.map(input => [input.name, input.value]));
+      details.addEventListener('toggle', () => {
+        if (details.isConnected) csvDraft.open = details.open;
+      });
+      csvForm.addEventListener('input', () => { csvDraft.values = readValues(); });
+      csvForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const file = csvFile.files[0];
+        if (!file) return;
+        const settings = readValues();
+        csvDraft.values = settings;
+        csvDraft.open = true;
+        await importFile(file, 'CSV', contents => reconcile(TaiwanCampaignCsv.snapshot(settings, contents)), error => {
+          csvDraft.error = error;
+          update(null, '', '#campaign-csv-file');
+        });
+      });
+      root.querySelector('#campaign-csv-template').addEventListener('click', () =>
+        downloadFile(TaiwanCampaignCsv.template(), 'taiwan-retailer-orders.csv', 'text/csv;charset=utf-8'));
+    }
+
+    function resetCampaign(result) {
+      if (view === 'campaign') csvDraft.error = '';
+      update(result);
+    }
+    root.querySelector('#campaign-clear')?.addEventListener('click', () => resetCampaign(null));
+    root.querySelector('#campaign-sample')?.addEventListener('click', () => resetCampaign(reconcile(sample())));
+    root.querySelector('#campaign-shortfall')?.addEventListener('click', () => resetCampaign(reconcile(sample(true))));
     root.querySelector('#campaign-template')?.addEventListener('click', () => exportJson(sample(), 'taiwan-campaign-sample.json'));
     root.querySelector('#campaign-download')?.addEventListener('click', () => {
       const handoff = createHandoff(state[view].result);
