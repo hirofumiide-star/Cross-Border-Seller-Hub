@@ -27,6 +27,12 @@ Download the source and open `mvp/index.html` in a browser, or run `python3 -m h
 
 The demo uses a fixed seed to generate 7,696 fictional orders. The initial 30-day view contains 2,462 valid orders. Net merchandise sales exclude canceled and refunded orders. Freight ratios and the amount remaining after product and shipping costs use completed orders with recorded freight costs. Rules recalculate the metrics and suggestions when inputs change. Previously saved mock orders remain available in demo analytics, and saved actions remain in local storage.
 
+### Taiwan campaign cutoff and broker handoff
+
+Open [Taiwan campaigns](mvp/index.html#campaign) and load the qualifying sample. Eleven eligible orders from two organizers count as ten distinct buyers and twelve sets. Try the shortfall sample to see how a refund changes the decision. You can also download a sample JSON file and use it as the template for a redacted retailer snapshot.
+
+The view checks the unique-buyer minimum, supplier quantity minimum, and estimated retail contribution at cutoff. A qualifying snapshot enables a quantity handoff that can be loaded in [Broker portal → Campaign intake](mvp/index.html#broker-intake). The file contains the campaign ID, SKU, confirmed quantity, and snapshot and cutoff times. See the [snapshot format and cutoff rules](docs/campaign-cutoff.md).
+
 ### Taiwan broker portal MVP
 
 Open [the English broker portal](mvp/index.html#broker) to review a draft against destination and product reference data. The AI-assisted review uses demo rules to show mismatched codes, unreconciled document totals, and evidence to request. Start document review as the Taiwanese broker to apply a code candidate to the editable case. Correct the HS and Taiwan CCC codes with a recorded reason, then generate draft commercial invoices, packing lists, import declaration worksheets, and TFDA product information sheets. Preview the drafts and print them to PDF. Switch roles to test the importer mandate, handoff, document requests, simulated filing and sampling, receiving hub handoff, and final delivery to Taiwan buyers. See the [document sources, workflow, and operating-model review](docs/broker-portal-mvp.md).
@@ -47,7 +53,7 @@ The demand estimate weights the most recent seven sample days at 65% and the pre
 node scripts/run-fulfillment-demo.mjs --mode fixture --output .runtime/fulfillment-report.json
 ```
 
-The code supports an offline fixture, Shopify dev-store order reads, suspended OPENLOGI demo shipment requests and reconciliation by request identifier. All 27 local tests pass. On November 26, 2026 (JST), the OPENLOGI demo token portal displayed its HTTP 503 maintenance page, so credentialed provider calls remain unverified. Warehouse release and fulfillment write-back to Shopify are not implemented. See the [fulfillment runbook and verification status](docs/fulfillment-demo.md).
+The code supports an offline fixture, Shopify dev-store order reads, suspended OPENLOGI demo shipment requests and reconciliation by request identifier. Run `node --test` from the repository root to verify the local workflows. On November 26, 2026 (JST), the OPENLOGI demo token portal displayed its HTTP 503 maintenance page, so credentialed provider calls remain unverified. Warehouse release and fulfillment write-back to Shopify are not implemented. See the [fulfillment runbook and verification status](docs/fulfillment-demo.md).
 
 ## D2C fulfillment sandbox
 

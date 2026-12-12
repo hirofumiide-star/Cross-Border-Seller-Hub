@@ -78,7 +78,8 @@
 
   function activeRoute() {
     const value = location.hash.slice(1);
-    return ['overview', 'insights', 'shops', 'sources', 'shopify', 'fulfillment', 'fulfillment-reports', 'fulfillment-shopify', 'broker', 'store'].includes(value)
+    return ['overview', 'insights', 'shops', 'sources', 'shopify', 'fulfillment', 'fulfillment-reports', 'fulfillment-shopify',
+      'campaign', 'broker', 'broker-intake', 'store'].includes(value)
       ? value : 'overview';
   }
 
@@ -298,7 +299,7 @@
 
   function render() {
     const route = activeRoute();
-    const navRoute = route.startsWith('fulfillment-') ? 'fulfillment' : route;
+    const navRoute = route.startsWith('fulfillment-') ? 'fulfillment' : route === 'broker-intake' ? 'broker' : route;
     for (const link of document.querySelectorAll('[data-nav]')) {
       if (link.dataset.nav === navRoute) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -309,9 +310,26 @@
       location.replace(shopifyGroupBuyPreview);
       return;
     }
-    if (route === 'broker') {
-      content.innerHTML = page('Taiwan group buy', 'Customs Broker Portal', 'Review the shipment, prepare customs documents, and track the case through clearance and local delivery.', BrokerDemo.render(), 'Demo case');
-      BrokerDemo.bind(content, render, toast, openDialog);
+    if (route === 'campaign') {
+      content.innerHTML = page('Taiwan group buy', 'Taiwan Campaigns', 'Reconcile paid orders at cutoff and check whether the campaign qualifies.',
+        TaiwanCampaignUI.render('campaign'), 'Local workspace');
+      TaiwanCampaignUI.bind(content, 'campaign', render);
+      return;
+    }
+    if (navRoute === 'broker') {
+      const navigation = `<nav class="fulfillment-tabs" aria-label="Broker views">
+        <a href="#broker-intake"${route === 'broker-intake' ? ' aria-current="page"' : ''}>Campaign intake</a>
+        <a href="#broker"${route === 'broker' ? ' aria-current="page"' : ''}>Demo shipment</a>
+      </nav>`;
+      if (route === 'broker-intake') {
+        content.innerHTML = page('Taiwan group buy', 'Broker Campaign Intake', 'Review the campaign quantity received from Seller Hub.',
+          navigation + TaiwanCampaignUI.render('intake'), 'Local workspace');
+        TaiwanCampaignUI.bind(content, 'intake', render);
+      } else {
+        content.innerHTML = page('Taiwan group buy', 'Customs Broker Portal', 'Review the shipment, prepare customs documents, and track the case through clearance and local delivery.',
+          navigation + BrokerDemo.render(), 'Demo case');
+        BrokerDemo.bind(content, render, toast, openDialog);
+      }
       return;
     }
     if (route === 'shopify') {
