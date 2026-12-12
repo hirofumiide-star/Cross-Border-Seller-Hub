@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { reconcile, createHandoff, readHandoff, sample } = TaiwanCampaign;
+  const { reconcile, createHandoff, readHandoff, compareDocuments, sample } = TaiwanCampaign;
   const number = new Intl.NumberFormat('en-US').format;
   const money = new Intl.NumberFormat('en-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 }).format;
   const taipeiTime = new Intl.DateTimeFormat('en-GB', {
@@ -90,24 +90,42 @@
     </section>`;
   }
 
-  function intakeSummary(data) {
+  function intakeSummary(data, review) {
+    const matched = review && review.invoiceDifference === 0 && review.packingDifference === 0;
+    const difference = amount => {
+      if (amount === 0) return 'Matches';
+      const sets = Math.abs(amount);
+      return `${number(sets)} ${sets === 1 ? 'set' : 'sets'} ${amount > 0 ? 'over' : 'short'}`;
+    };
     return `<section class="panel section-gap" aria-labelledby="campaign-result">
       <div class="panel-head"><div><h2 id="campaign-result" tabindex="-1">${data.campaignId}</h2>
         <p class="sub">Snapshot ${displayTime(data.snapshotAt)} · Cutoff ${displayTime(data.cutoffAt)}</p></div>
-        <div class="row-actions">${data.source === 'sample' ? '<span class="tag gray">Fictional sample</span>' : ''}<span class="tag warn">Document reconciliation pending</span></div></div>
+        ${data.source === 'sample' ? '<span class="tag gray">Fictional sample</span>' : ''}</div>
       <div class="panel-inner">
         <dl class="tiles fulfillment-counts">
           <div class="tile"><dt>SKU</dt><dd>${data.sku}</dd></div>
           <div class="tile"><dt>Confirmed quantity</dt><dd>${number(data.confirmedSets)} sets</dd></div>
         </dl>
-        <p class="sub">Use this quantity as an input for document review. The broker portal's fictional shipment has its own invoice, packing data, and case history.</p>
+        <form id="campaign-documents" class="broker-code-form">
+          <p class="sub">Enter the quantities for this SKU from the exporter invoice and warehouse packing list. Compare both in sets.</p>
+          <div class="broker-code-inputs">
+            <label>Exporter invoice sets <input name="invoice" type="number" min="0" max="500000" required value="${review?.invoiceSets ?? ''}"></label>
+            <label>Packing list sets <input name="packing" type="number" min="0" max="500000" required value="${review?.packedSets ?? ''}"></label>
+          </div>
+          <p class="fulfillment-error" id="campaign-compare-error" role="alert"></p>
+          <div class="row-actions"><button class="button primary" type="submit">Compare quantities</button></div>
+        </form>
+        ${review ? `<div id="campaign-document-result" tabindex="-1">
+          <span class="tag ${matched ? '' : 'warn'}">${matched ? 'Document quantities match' : 'Quantity mismatch'}</span>
+          <p class="sub">Exporter invoice · ${difference(review.invoiceDifference)}. Packing list · ${difference(review.packingDifference)}.</p>
+        </div>` : '<p class="sub">Document reconciliation pending.</p>'}
       </div>
     </section>`;
   }
 
   function render(view) {
-    const { result } = state[view];
-    return upload(view) + (result ? (view === 'campaign' ? campaignSummary(result) : intakeSummary(result)) : '');
+    const { result, review } = state[view];
+    return upload(view) + (result ? (view === 'campaign' ? campaignSummary(result) : intakeSummary(result, review)) : '');
   }
 
   function bind(root, view, rerender) {
@@ -151,6 +169,25 @@
     root.querySelector('#campaign-download')?.addEventListener('click', () => {
       const handoff = createHandoff(state[view].result);
       exportJson(handoff, handoff.campaignId + '-broker-handoff.json');
+    });
+    const form = root.querySelector('#campaign-documents');
+    form?.addEventListener('input', () => {
+      const previousReview = root.querySelector('#campaign-document-result');
+      if (previousReview) previousReview.hidden = true;
+    });
+    form?.addEventListener('submit', event => {
+      event.preventDefault();
+      const invoice = form.elements.namedItem('invoice').valueAsNumber;
+      const packing = form.elements.namedItem('packing').valueAsNumber;
+      const current = state[view];
+      try {
+        current.review = compareDocuments(current.result.confirmedSets, invoice, packing);
+      } catch (error) {
+        root.querySelector('#campaign-compare-error').textContent = error.message;
+        return;
+      }
+      rerender();
+      root.querySelector('#campaign-document-result').focus();
     });
   }
 

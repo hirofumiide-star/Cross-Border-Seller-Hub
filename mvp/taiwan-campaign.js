@@ -114,6 +114,17 @@
     return data;
   }
 
+  function compareDocuments(confirmedSets, invoiceSets, packedSets) {
+    if (![invoiceSets, packedSets].every(value => integer(value, 0, maxOrders * 100))) {
+      throw new Error('Enter the invoice and packing list quantities as whole numbers from 0 to 500,000.');
+    }
+    return {
+      invoiceSets, packedSets,
+      invoiceDifference: invoiceSets - confirmedSets,
+      packingDifference: packedSets - confirmedSets
+    };
+  }
+
   function sample(shortfall = false) {
     const orders = Array.from({ length: 10 }, (_, index) => ({
       orderRef: 'ORDER-' + (index + 1), buyerRef: 'BUYER-' + String(index + 1).padStart(2, '0'),
@@ -133,5 +144,5 @@
     };
   }
 
-  globalThis.TaiwanCampaign = { reconcile, createHandoff, readHandoff, sample };
+  globalThis.TaiwanCampaign = { reconcile, createHandoff, readHandoff, compareDocuments, sample };
 })();

@@ -31,7 +31,7 @@ The demo uses a fixed seed to generate 7,696 fictional orders. The initial 30-da
 
 Open [Taiwan campaigns](mvp/index.html#campaign) and load the qualifying sample. Eleven eligible orders from two organizers count as ten distinct buyers and twelve sets. Try the shortfall sample to see how a refund changes the decision. You can also download a sample JSON file and use it as the template for a redacted retailer snapshot.
 
-The view checks the unique-buyer minimum, supplier quantity minimum, and estimated retail contribution at cutoff. A qualifying snapshot enables a quantity handoff that can be loaded in [Broker portal → Campaign intake](mvp/index.html#broker-intake). The file contains the campaign ID, SKU, confirmed quantity, and snapshot and cutoff times. See the [snapshot format and cutoff rules](docs/campaign-cutoff.md).
+The view checks the unique-buyer minimum, supplier quantity minimum, and estimated retail contribution at cutoff. A qualifying snapshot enables a quantity handoff that can be loaded in [Broker portal → Campaign intake](mvp/index.html#broker-intake). The file contains the campaign ID, SKU, confirmed quantity, and snapshot and cutoff times. The broker can compare the confirmed quantity against the exporter invoice and packing list and see any shortfall or overage. See the [snapshot format and cutoff rules](docs/campaign-cutoff.md).
 
 ### Taiwan broker portal MVP
 

@@ -5,10 +5,10 @@ The retailer reconciles buyer payments and refunds across both organizers. Selle
 ## Try the handoff
 
 1. Open [Taiwan campaigns](../mvp/index.html#campaign). Select **Load qualifying sample**. The sample has 10 unique eligible buyers, 11 eligible orders, and 12 confirmed sets. Its estimated retailer contribution is NT$190.
-2. Download the **broker quantity handoff**. Open [Broker Campaign Intake](../mvp/index.html#broker-intake) and select the downloaded JSON. Confirm that it shows `TSU-SENCHA-80` and 12 sets with document reconciliation pending.
+2. Download the **broker quantity handoff**. Open [Broker Campaign Intake](../mvp/index.html#broker-intake) and select the downloaded JSON. Confirm that it shows `TSU-SENCHA-80` and 12 sets. Enter 12 exporter invoice sets and 11 packing list sets, then compare. The packing list is one set short. Change it to 12 to see both quantities match.
 3. Return to [Taiwan campaigns](../mvp/index.html#campaign) and load the shortfall sample. A refund drops the eligible buyer count to nine and the campaign falls short even though the supplier quantity and contribution checks still pass.
 
-The files stay in the current browser tab until reload. The broker intake displays the quantity for document reconciliation. The existing demo shipment continues to use its own fictional invoice and packing records. The MVP still needs a retailer payment/refund feed and an authenticated handoff for live processing. It does not order stock, refund buyers, contact the broker, or file documents.
+The files and quantity comparison stay in the current browser tab until reload. The existing demo shipment uses its own fictional invoice and packing records. The MVP still needs a retailer payment/refund feed and an authenticated handoff for live processing. It does not order stock, refund buyers, contact the broker, or file documents.
 
 ## Prepare the retailer snapshot
 

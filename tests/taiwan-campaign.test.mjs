@@ -124,3 +124,50 @@ test('both browser views handle sample imports and an invalid file clears previo
   assert.match(invalid, /positive confirmed quantity/);
   assert.doesNotMatch(invalid, /Confirmed quantity/);
 });
+
+test('broker compares invoice and packing quantities and clears the comparison on a new handoff', async () => {
+  const { TaiwanCampaign: campaign, TaiwanCampaignUI: view } = loadCampaign();
+  const amounts = { invoice: { valueAsNumber: 14 }, packing: { valueAsNumber: 11 } };
+  let change;
+  let submit;
+  const input = {
+    files: [], isConnected: true, addEventListener: (type, fn) => { change = fn; }, focus() {}
+  };
+  const form = {
+    elements: { namedItem: name => amounts[name] },
+    addEventListener(type, fn) { if (type === 'submit') submit = fn; }
+  };
+  const root = {
+    querySelector(selector) {
+      if (selector === '#campaign-file') return input;
+      if (selector === '#campaign-documents') return form;
+      if (selector === '#campaign-document-result') return { focus() {} };
+      return null;
+    }
+  };
+  view.bind(root, 'intake', () => {});
+  const handoff = campaign.createHandoff(campaign.reconcile(campaign.sample()));
+  async function importHandoff(data) {
+    const text = JSON.stringify(data);
+    input.files = [{ size: Buffer.byteLength(text), text: async () => text }];
+    await change();
+  }
+  await importHandoff(handoff);
+  submit({ preventDefault() {} });
+  const mismatch = view.render('intake');
+  assert.match(mismatch, /Quantity mismatch/);
+  assert.match(mismatch, /Exporter invoice · 2 sets over\. Packing list · 1 set short/);
+
+  amounts.invoice.valueAsNumber = 12;
+  amounts.packing.valueAsNumber = 12;
+  submit({ preventDefault() {} });
+  assert.match(view.render('intake'), /Document quantities match/);
+  assert.throws(() => campaign.compareDocuments(12, NaN, 12), /whole numbers/);
+  assert.throws(() => campaign.compareDocuments(12, 11.5, 12), /whole numbers/);
+
+  await importHandoff({ ...handoff, confirmedSets: 13 });
+  const reloaded = view.render('intake');
+  assert.match(reloaded, /Confirmed quantity<\/dt><dd>13 sets/);
+  assert.match(reloaded, /Document reconciliation pending/);
+  assert.doesNotMatch(reloaded, /Document quantities match/);
+});
