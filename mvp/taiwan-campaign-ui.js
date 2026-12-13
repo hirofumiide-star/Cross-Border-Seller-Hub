@@ -111,6 +111,7 @@
         ${status === 'qualified' ? `<div class="row-actions">
           <button type="button" class="button primary" id="campaign-download">Download broker quantity handoff</button>
           <a class="button" href="#broker-intake">Open broker intake</a>
+          <a class="button" href="#campaign-settlement">Review delivery and settlement</a>
         </div>` : ''}
       </div>
     </section>
@@ -181,6 +182,7 @@
     async function importFile(file, format, decode, reject) {
       const selected = ++selection;
       root.querySelector('#campaign-download')?.setAttribute('disabled', '');
+      if (view === 'campaign') state.campaign = { result: null, error: '' };
       if (file.size > 2 * 1024 * 1024) return reject('Choose a ' + format + ' file of 2 MiB or less.');
       let contents;
       try {
@@ -251,7 +253,9 @@
     root.querySelector('#campaign-shortfall')?.addEventListener('click', () => resetCampaign(reconcile(sample(true))));
     root.querySelector('#campaign-template')?.addEventListener('click', () => exportJson(sample(), 'taiwan-campaign-sample.json'));
     root.querySelector('#campaign-download')?.addEventListener('click', () => {
-      const handoff = createHandoff(state[view].result);
+      const result = state[view].result;
+      if (result?.status !== 'qualified') return;
+      const handoff = createHandoff(result);
       exportJson(handoff, handoff.campaignId + '-broker-handoff.json');
     });
     const form = root.querySelector('#campaign-documents');
@@ -275,5 +279,6 @@
     });
   }
 
-  globalThis.TaiwanCampaignUI = { render, bind };
+  const qualifiedResult = () => state.campaign.result?.status === 'qualified' ? state.campaign.result : null;
+  globalThis.TaiwanCampaignUI = { render, bind, qualifiedResult, exportJson };
 })();

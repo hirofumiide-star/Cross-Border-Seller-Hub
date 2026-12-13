@@ -44,9 +44,9 @@
     const buyers = new Set();
     const orderRefs = new Set();
     const organizers = new Map();
+    const eligible = [];
     const excluded = { pending: 0, canceled: 0, refunded: 0, partiallyRefunded: 0, late: 0 };
     let sets = 0;
-    let eligibleOrders = 0;
     data.orders.forEach((order, index) => {
       if (!hasFields(order, ['orderRef', 'buyerRef', 'organizer', 'sets', 'status', 'paidAt'])
         || !reference(order.orderRef) || !reference(order.buyerRef) || !reference(order.organizer)
@@ -71,7 +71,7 @@
       }
       buyers.add(order.buyerRef);
       sets += order.sets;
-      eligibleOrders++;
+      eligible.push({ orderRef: order.orderRef, sets: order.sets });
       const organizer = organizers.get(order.organizer) ?? { id: order.organizer, orders: 0, sets: 0 };
       organizer.orders++;
       organizer.sets += order.sets;
@@ -89,7 +89,7 @@
     return {
       source: data.source, campaignId: data.campaignId, sku: data.sku, cutoffAt: data.cutoffAt, snapshotAt: data.snapshotAt,
       minimumBuyers: data.minimumBuyers, supplierMinimumSets: data.supplierMinimumSets,
-      buyers: buyers.size, eligibleOrders, sets, contributionTwd, checks, status, excluded,
+      buyers: buyers.size, eligibleOrders: eligible.length, eligible, sets, contributionTwd, checks, status, excluded,
       organizers: [...organizers.values()].sort((first, second) => first.id.localeCompare(second.id))
     };
   }
