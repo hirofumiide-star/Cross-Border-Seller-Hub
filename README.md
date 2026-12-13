@@ -6,9 +6,12 @@ We build Shopify storefronts for Japanese tea and regional food producers and co
 
 The first pilot takes **Japanese tea to Taiwan**. It tests paid website development, a fee for running group buys, and a recurring service for improving sales.
 
+The product connects retailer order records, campaign qualification, broker handoff, and producer feedback. The pilot measures decision accuracy, coordination effort, and contribution against the existing spreadsheet workflow. See the [Commerce AX product specification](docs/commerce-ax-spec.md).
+
 | Document | What it covers |
 | --- | --- |
 | [Business plan](docs/business-plan.md) | Target customers, three revenue streams, Taiwan group-buy operations, unit economics, and the 90-day pilot |
+| [Commerce AX product specification](docs/commerce-ax-spec.md) | Campaign decisions, ownership, evidence, and implementation order |
 | [Broker portal MVP and operating-model review](docs/broker-portal-mvp.md) | Importer mandate, document handoff, broker actions, and prerequisites for a live Taiwan pilot |
 | [Operating model and partner roles](docs/operating-model.md) | Recruitment and ordering, consolidated international shipping, individual delivery in Taiwan, and payments |
 | [Website development and subsidies](docs/website-service-and-subsidies.md) | Package pricing, program eligibility, and work before and after a grant award |
@@ -26,6 +29,14 @@ Download the source and open `mvp/index.html` in a browser, or run `python3 -m h
 4. In **Data sources**, inspect fictional orders, shipping charges, and reviews and export the selected range as CSV. In **AI insights**, review the supporting evidence and record a next action.
 
 The demo uses a fixed seed to generate 7,696 fictional orders. The initial 30-day view contains 2,462 valid orders. Net merchandise sales exclude canceled and refunded orders. Freight ratios and the amount remaining after product and shipping costs use completed orders with recorded freight costs. Rules recalculate the metrics and suggestions when inputs change. Previously saved mock orders remain available in demo analytics, and saved actions remain in local storage.
+
+### Taiwan campaign cutoff and broker handoff
+
+Open [Taiwan campaigns](mvp/index.html#campaign) and load the qualifying sample. Eleven eligible orders from two organizers count as ten distinct buyers and twelve sets. Try the shortfall sample to see how a refund changes the decision. For retailer data, download the CSV template, enter the campaign terms, and upload a redacted order snapshot covering all organizers. You can also upload a snapshot in the original JSON format.
+
+The view checks the unique-buyer minimum, supplier quantity minimum, and estimated retail contribution at cutoff. A qualifying snapshot enables a quantity handoff that can be loaded in [Broker portal → Campaign intake](mvp/index.html#broker-intake). The file contains the campaign ID, SKU, confirmed quantity, and snapshot and cutoff times. The broker can compare the confirmed quantity against the exporter invoice and packing list and see any shortfall or overage. See the [snapshot format and cutoff rules](docs/campaign-cutoff.md).
+
+With the qualified campaign open, use [Campaign settlement](mvp/index.html#campaign-settlement) to reconcile deliveries, refunds, and costs from a retailer JSON report. Review the calculated operating fee and the retailer and Seller Hub contributions. Download an aggregate draft after resolving all orders and exceptions and marking the costs final. See the [settlement guide and report format](docs/campaign-settlement.md).
 
 ### Taiwan broker portal MVP
 
@@ -47,7 +58,7 @@ The demand estimate weights the most recent seven sample days at 65% and the pre
 node scripts/run-fulfillment-demo.mjs --mode fixture --output .runtime/fulfillment-report.json
 ```
 
-The code supports an offline fixture, Shopify dev-store order reads, suspended OPENLOGI demo shipment requests and reconciliation by request identifier. All 27 local tests pass. On November 26, 2026 (JST), the OPENLOGI demo token portal displayed its HTTP 503 maintenance page, so credentialed provider calls remain unverified. Warehouse release and fulfillment write-back to Shopify are not implemented. See the [fulfillment runbook and verification status](docs/fulfillment-demo.md).
+The code supports an offline fixture, Shopify dev-store order reads, suspended OPENLOGI demo shipment requests and reconciliation by request identifier. Run `node --test` from the repository root to verify the local workflows. On November 26, 2026 (JST), the OPENLOGI demo token portal displayed its HTTP 503 maintenance page, so credentialed provider calls remain unverified. Warehouse release and fulfillment write-back to Shopify are not implemented. See the [fulfillment runbook and verification status](docs/fulfillment-demo.md).
 
 ## D2C fulfillment sandbox
 

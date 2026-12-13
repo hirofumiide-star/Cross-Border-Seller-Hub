@@ -123,6 +123,8 @@ At TWD 9,600 in fixed costs, break-even is 80 sets. If the supplier's minimum or
 
 ## 90-day pilot
 
+Use the [Commerce AX product specification](commerce-ax-spec.md) to agree the spreadsheet baseline, decision owners, and the evidence to collect before starting the paid campaign.
+
 1. **Win one paid website project.** Interview producers and secure at least one paid website project the producer can fund. Plan separately for grant-funded work to account for the decision timeline. Track actual work hours, gross margin, and interest in sales support.
 2. **Run the first paid group buy.** Agree on terms with the Taiwan partner and organizers and run the campaign through qualification, delivery, refunds, and settlement. Measure the cost of completed deliveries and time spent on support.
 3. **Run the second paid group buy.** Repeat with the same producer and organizers and test one action based on feedback from the first campaign. Use profitability, delivery quality, test results, and willingness to renew to assess a monthly service. [Market feedback MVP for producers](market-feedback-mvp.md)
