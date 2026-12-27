@@ -16,6 +16,7 @@ The product connects retailer order records, campaign qualification, broker hand
 | [Operating model and partner roles](docs/operating-model.md) | Recruitment and ordering, consolidated international shipping, individual delivery in Taiwan, and payments |
 | [Website development and subsidies](docs/website-service-and-subsidies.md) | Package pricing, program eligibility, and work before and after a grant award |
 | [Market feedback MVP](docs/market-feedback-mvp.md) | Traditional Chinese customer feedback, co-purchases, pricing tests, referral tracking, and success measures |
+| [AI search discovery](docs/ai-search-discovery.md) | Public product data, AI citations, links to retailer checkout, and pilot measurement |
 
 ## Japanese tea multi-store analytics MVP
 

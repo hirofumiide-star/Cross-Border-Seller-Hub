@@ -62,6 +62,12 @@ The long-term target is Greater China. Start with **shelf-stable, single-ingredi
 
 Taiwan has examples of Japanese food preorders through social media group buys, followed by wider distribution as interest becomes clear. Existing group-buy tools offer sales pages, payouts by organizer, and performance tracking. WorldShopping consolidates purchases across stores and handles some shelf-stable foods subject to conditions. Seller Hub charges for coordinating the work that **turns demand from multiple organizers into a single purchase decision and uses the results to improve the next order and product**. [JETRO and JFOODO Taiwan market report](https://www.jetro.go.jp/ext_images/jfoodo/archive/fm_report/202503-5_tw.pdf) · [SHOPLINE Taiwan group-buy tools](https://shopline.tw/group-buying) · [WorldShopping consolidation](https://help.worldshopping.global/hc/ja/articles/4830476732958) · [WorldShopping food requirements](https://help.worldshopping.global/hc/zh-tw/articles/4830481618206)
 
+## AI search as a route to market
+
+Test a separate discovery route for consumers and producers. For Taiwanese consumers, publish a Traditional Chinese page for one confirmed SKU, with the producer and origin, pack size, current TWD offer, cutoff in Taipei time, Taiwan delivery terms, cancellation and refund terms, and a link to the retailer's checkout. For Japanese producers, publish a Japanese service page that explains the one-SKU feasibility review, indicative JPY 50,000 price, deliverables, scope, and inquiry route. Answer the questions buyers ask before purchase or inquiry and link to the underlying source for material product claims.
+
+The first implementation is one approved public product record, a storefront publication check, and a small comparison of how AI assistants cite the page and send visitors. Keep the retail partner's organizer outreach as a measured channel. Assess AI-assisted discovery through correct citations, attributable qualified inquiries or retained orders, and contribution after publication and review effort. The paid review includes content readiness. Publication, ongoing updates, and measurement can be quoted as operating work once a partner accepts a bounded scope. See the [AI search discovery specification](ai-search-discovery.md).
+
 ## Revenue model
 
 | Offer | Payer | Service and pricing hypothesis |
@@ -83,7 +89,7 @@ Use existing sites and retailer tools where practical. Website development can b
 
 | Deliverable | What the producer receives |
 | --- | --- |
-| Traditional Chinese offer draft | An editable draft with product description, pack size, proposed selling price in TWD, and the claims and text requiring producer or local review. |
+| Traditional Chinese offer draft | An editable draft with product description, pack size, proposed selling price in TWD, the claims requiring local review, and a short checklist of information that needs a public source before AI search can refer shoppers to the offer. |
 | Import and logistics review | A checklist of documents and open product, labeling, and shipment questions. Attach or cite dated written inputs from the importer, broker, and logistics provider where available. Record the quoted route, cost by leg, validity, expected lead time, and the party responsible for each outstanding item. |
 | Editable cost and volume model | Fixed and variable costs, quoted and estimated items identified, indicative landed cost per set, the supplier minimum, the retailer and Hub break-even quantities, and cancellation and refund sensitivities. Show the paid-order target and which assumptions move it. |
 | One-page decision memo in Japanese | A proceed, revise, or stop recommendation, with the recommended price and quantity, the blocking issues, who resolves them, and the next decision date. Review the memo and model with the producer. |
@@ -145,8 +151,8 @@ At TWD 9,600 in fixed costs, break-even is 80 sets. If the supplier's minimum or
 | Window | Work | Evidence for the next decision |
 | --- | --- | --- |
 | Days 1–30 | Interview up to 10 Japanese producers from a list of 20, qualify four, and send two scoped proposals. Check the route with Taiwanese retailer and broker candidates in parallel. | One producer accepts the quoted scope and pays for the feasibility review by the agreed milestone. Record the invoice, amount, and collection date. Before launching, confirm one import and retail partner, two existing organizers, stock, written SKU and cost inputs, data scope, and cancellation and refund terms. |
-| Days 31–60 | Run the first campaign when the route and economics are confirmed. Compare the same redacted retailer data in the spreadsheet and Seller Hub at cutoff and at settlement. | Record the authorized purchase decision, quote-to-actual contribution by party, unresolved issues, staff time and corrections, delivery and refunds, and the operating fee collected. |
-| Days 61–90 | Review the results with the producer and retailer. If the pilot supports a second run, quote it for the same SKU and agree one change. | Record a paid repeat order as defined below, commercially viable repeat terms, the change made, and a comparable outcome after delivery. Record unfinished follow-up as open at day 90. |
+| Days 31–60 | Run the first campaign when the route and economics are confirmed. Compare the same redacted retailer data in the spreadsheet and Seller Hub at cutoff and at settlement. If public listing is approved, record an AI answer baseline and publish one Traditional Chinese product page with the retailer. | Record the authorized purchase decision, quote-to-actual contribution by party, unresolved issues, staff time and corrections, delivery and refunds, and the operating fee collected. |
+| Days 61–90 | Review the results with the producer and retailer. If the pilot supports a second run, quote it for the same SKU and agree one change. | Record a paid repeat order as defined below, commercially viable repeat terms, the change made, and a comparable outcome after delivery. Review any observed AI referrals and attributable contribution as a separate channel signal. Record unfinished follow-up as open at day 90. |
 
 ### Campaign economics and reconciliation
 
