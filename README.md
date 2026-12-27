@@ -4,13 +4,13 @@
 
 We build Shopify storefronts for Japanese tea and regional food producers and connect them with consumers through group-buy campaigns in Taiwan. We prepare product information for food imports and coordinate customs and delivery with Taiwanese importers, brokers, and carriers. After delivery, we share sales results and customer feedback with producers so they can improve their products.
 
-The first pilot takes **Japanese tea to Taiwan**. It tests paid website development, a fee for running group buys, and a recurring service for improving sales.
+The first offer is a proposed **JPY 50,000 Taiwan sales feasibility review** for one Japanese tea SKU. It delivers a Traditional Chinese offer draft, a cost and volume model, and a recommendation. The pilot then tests campaign economics and paid repeat demand. Website development is available as a separate offer.
 
 The product connects retailer order records, campaign qualification, broker handoff, and producer feedback. The pilot measures decision accuracy, coordination effort, and contribution against the existing spreadsheet workflow. See the [Commerce AX product specification](docs/commerce-ax-spec.md).
 
 | Document | What it covers |
 | --- | --- |
-| [Business plan](docs/business-plan.md) | Target customers, three revenue streams, Taiwan group-buy operations, unit economics, and the 90-day pilot |
+| [Business plan](docs/business-plan.md) | Target customers, first paid offer, campaign economics, and evidence for paid repeat demand |
 | [Commerce AX product specification](docs/commerce-ax-spec.md) | Campaign decisions, ownership, evidence, and implementation order |
 | [Broker portal MVP and operating-model review](docs/broker-portal-mvp.md) | Importer mandate, document handoff, broker actions, and prerequisites for a live Taiwan pilot |
 | [Operating model and partner roles](docs/operating-model.md) | Recruitment and ordering, consolidated international shipping, individual delivery in Taiwan, and payments |

@@ -1,6 +1,6 @@
 # Operating Model and Partner Roles
 
-The first campaign offers one Japanese tea set to the existing communities of two Taiwanese group-buy organizers. Seller Hub builds the product page on Shopify or a similar platform, coordinates the local sales pilot, and reports results.
+The Japanese producer starts with a [paid sales feasibility review](business-plan.md#paid-taiwan-sales-feasibility-review). The first campaign offers one shelf-stable, single-ingredient tea SKU through two Taiwanese group-buy organizers. Seller Hub prepares the offer for the retailer's existing sales channel, coordinates the pilot, and reports results.
 
 [Test the broker portal and review the production prerequisites](broker-portal-mvp.md).
 

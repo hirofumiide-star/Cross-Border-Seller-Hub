@@ -33,4 +33,4 @@ After each Taiwan group-buy campaign, producers review what sold, what affected 
 
 - Reproduce a successful campaign, an unsuccessful campaign, refunds, and completed deliveries with fictional data. Reconcile fees and margins without double counting.
 - The Japanese-language report identifies each measure's period, denominator, and source, and readers can check the underlying evidence in Traditional Chinese.
-- Track action approval, implementation, and the next campaign's results. For business validation, the producer pays for a second campaign, implements one action, and reviews its outcome.
+- Track action approval, implementation, and the next campaign's results. Use the [repeat-order evidence](business-plan.md#what-counts-as-a-repeat-order) to verify the second paid campaign. The producer implements one action and reviews its outcome.

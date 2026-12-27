@@ -1,22 +1,23 @@
 # Cross-Border Seller Hub Business Plan
 
-Updated November 26, 2026
+Updated December 27, 2026
 
 ## Unique value proposition
 
 > **Bring standout Japanese products to overseas customers.**
 >
-> We build Shopify storefronts for Japanese tea and regional food producers and connect them with consumers through group buys in Taiwan. We work with logistics, import, and retail partners from pickup through delivery and return sales results and customer feedback so producers can improve their products.
+> We help Japanese tea producers decide whether a small Taiwan group buy can work and, where it can, coordinate the sale through delivery and settlement. Start with a paid review of one SKU, including a local offer and a landed-cost decision. Use the sales and customer feedback to decide whether to run it again.
 
 | Service | What producers can do |
 | --- | --- |
-| International storefront development on Shopify | Set up product pages and a path to purchase in Japanese and Traditional Chinese. Producers with an existing domestic site can start with product pages for overseas customers. |
+| Taiwan sales feasibility review | Get a Traditional Chinese offer draft, a costed volume requirement, and a proceed, revise, or stop recommendation for one SKU. |
+| Optional storefront development on Shopify | Build or adapt Japanese and Traditional Chinese product pages and hand over the storefront when the producer needs it. |
 | Access to Taiwanese consumers | Partner with local group-buy organizers and test one product set with a defined campaign period and target quantity. |
 | International shipping through partners | Arrange consolidated transport to a receiving hub in Taiwan and individual deliveries to buyers. Confirm the costs, schedules, and points of contact for incidents and returns before dispatch. |
 | Food import preparation and coordination | Seller Hub organizes SKU specifications and Traditional Chinese label drafts, confirms the shipment with the Taiwanese importer and broker, and coordinates the handoff for food inspection filing and customs clearance. |
 | Product improvements based on sales results | Receive sales results, order-level profitability, and a Japanese summary of feedback collected in Traditional Chinese. Decide what to change about the product, price, or copy for the next campaign. |
 
-Use “Discuss selling overseas” as the primary call to action on the company website. A “View sample store” link leads to Uji Tsukino Tea House. Producers can start with a website consultation and move on to a Taiwan sales pilot when the product and supply meet the requirements.
+Use “Discuss selling overseas” as the primary call to action on the company website. A “View sample store” link leads to Uji Tsukino Tea House. Producers can request the [paid Taiwan sales feasibility review](#paid-taiwan-sales-feasibility-review). The recommendation determines whether the product is ready for a Taiwan sales pilot.
 
 ### International shipping and partners on the company website
 
@@ -24,7 +25,7 @@ Use “Discuss selling overseas” as the primary call to action on the company 
 
 | Partner | Role shown on the website |
 | --- | --- |
-| Seller Hub | Initial consultation, Shopify development, local partner coordination, scheduling and cost estimates, and reporting |
+| Seller Hub | Paid feasibility review, optional Shopify development, local partner coordination, scheduling, cost estimates, and reporting |
 | Local group-buy organizer | Product promotion, recruitment, and sharing customer reactions |
 | Warehouse, dispatch, and international shipping providers | Collect, store, and pack goods in Japan and ship a consolidated commercial consignment to the Taiwanese import and retail partner's designated location. |
 | Taiwanese import and retail partner | Handle imports, receiving, local sales and payments, delivery arrangements for each buyer, customer service, and refunds. |
@@ -57,27 +58,43 @@ Use the [broker portal](broker-portal-mvp.md) to record the importer mandate, do
 
 ## Initial market
 
-The long-term target is Greater China. Start with **shelf-stable, single-ingredient Japanese tea for Taiwan**. Look for producers with outdated sites or few pages for international buyers who can fulfill small batches and act on sales feedback. Select SKUs whose import, labeling, and supply requirements the team can verify. Evaluate Hong Kong and other markets after the Taiwan workflow is repeatable.
+The long-term target is Greater China. Start with **shelf-stable, single-ingredient Japanese tea for Taiwan**. Look for producers who can supply a small batch, provide product and lot information, fund a feasibility review, and act on sales feedback. Use the retailer's existing sales channel and the producer's existing site where available. Select SKUs whose import, labeling, and supply requirements the team can verify. Evaluate Hong Kong and other markets after the Taiwan workflow is repeatable.
 
 Taiwan has examples of Japanese food preorders through social media group buys, followed by wider distribution as interest becomes clear. Existing group-buy tools offer sales pages, payouts by organizer, and performance tracking. WorldShopping consolidates purchases across stores and handles some shelf-stable foods subject to conditions. Seller Hub charges for coordinating the work that **turns demand from multiple organizers into a single purchase decision and uses the results to improve the next order and product**. [JETRO and JFOODO Taiwan market report](https://www.jetro.go.jp/ext_images/jfoodo/archive/fm_report/202503-5_tw.pdf) · [SHOPLINE Taiwan group-buy tools](https://shopline.tw/group-buying) · [WorldShopping consolidation](https://help.worldshopping.global/hc/ja/articles/4830476732958) · [WorldShopping food requirements](https://help.worldshopping.global/hc/zh-tw/articles/4830481618206)
 
 ## Revenue model
 
-| Stage | Payer | Service | Revenue and decision |
-| --- | --- | --- | --- |
-| 1. Website development | Japanese producer | Brand pages in Japanese and Traditional Chinese, product pages for two or three SKUs, a product register, inquiry and analytics setup, and operational handover | Test a development fee of JPY 240,000 before tax. Close the project at acceptance and review schedule, direct cost, and gross margin. Eligible grants can reduce the producer's upfront cost. |
-| 2. Taiwan group-buy operations | Taiwanese import and retail partner | Product selection and pricing, food import preparation and coordination, results by organizer, campaign qualification, purchasing, delivery, settlement, and sales review | Initially model an operating fee of TWD 55 per delivered, non-refunded set. Include first-time product information preparation and routine coordination in Seller Hub's fee. Quote brokerage, food inspection filing, any testing and storage charges, shipping, and organizer compensation separately. |
-| 3. Ongoing sales improvement | Japanese producer | Product-level margins, Traditional Chinese customer feedback, and design and evaluation of tests for price, bundle, and listing changes | Test willingness to pay for a monthly plan after the same producer pays for a second campaign and adopts an improvement. Specify campaign operations and additional monthly work separately in the contract. |
+| Offer | Payer | Service and pricing hypothesis |
+| --- | --- | --- |
+| Paid Taiwan sales feasibility review | Japanese producer | Start with a JPY 50,000 fixed-fee quote for one producer, one SKU, and one Taiwan route. Record the agreed tax treatment, scope, payment date, and acceptance criteria in the quote. |
+| Taiwan group-buy operations | Taiwanese import and retail partner | Test TWD 55 per delivered, non-refunded set for campaign coordination, quantity reconciliation, handoffs, and settlement. Quote brokerage, inspections, storage, shipping, and organizer compensation as separate cost items. |
+| Optional website development | Japanese producer | Quote JPY 240,000 before tax when the producer needs a bilingual Shopify storefront and handover. Scope and quote the website separately using the completed review. |
+| Ongoing sales improvement | Japanese producer | Test a recurring fee after a second paid campaign has produced usable results from one agreed improvement. Price the ongoing analysis and experiments by scope. |
 
-Producers can buy website development independently of any grant. Use the existing store and domain where applicable and quote additional e-commerce features or translation when needed. At handover, explain rights to the domain and images, editing permissions, and how to export data. [Website development and subsidies](website-service-and-subsidies.md)
+Use existing sites and retailer tools where practical. Website development can be purchased independently. At handover, explain rights to the domain and images, editing permissions, and data export. [Website development and subsidies](website-service-and-subsidies.md)
+
+**Illustrative economics for one feasibility review.** JPY 50,000 less five hours at JPY 6,000 and JPY 5,000 of direct external costs leaves JPY 15,000 before acquisition, overhead, and rework. Log interview and quote follow-up time as well as preparation, translation review, and revisions. Compare actual effort, cash collected, and accepted pricing after the first paid engagement.
 
 **Illustrative economics for one website project.** Revenue is JPY 240,000. Twenty hours of development at JPY 6,000 per hour cost JPY 120,000, translation and QA cost JPY 30,000, and direct tool costs total JPY 10,000. Direct costs of JPY 160,000 leave JPY 80,000 in project contribution, about 33% of revenue. Sales, overhead, and rework are separate. Quote additional pages and custom features separately.
+
+## Paid Taiwan sales feasibility review
+
+**First offer.** One Japanese producer, one shelf-stable, single-ingredient tea SKU, and one route through a Taiwanese import and retail partner. Use the producer's SKU, ingredients, packaging and origin information, available quantity, wholesale terms, and existing sales materials.
+
+| Deliverable | What the producer receives |
+| --- | --- |
+| Traditional Chinese offer draft | An editable draft with product description, pack size, proposed selling price in TWD, and the claims and text requiring producer or local review. |
+| Import and logistics review | A checklist of documents and open product, labeling, and shipment questions. Attach or cite dated written inputs from the importer, broker, and logistics provider where available. Record the quoted route, cost by leg, validity, expected lead time, and the party responsible for each outstanding item. |
+| Editable cost and volume model | Fixed and variable costs, quoted and estimated items identified, indicative landed cost per set, the supplier minimum, the retailer and Hub break-even quantities, and cancellation and refund sensitivities. Show the paid-order target and which assumptions move it. |
+| One-page decision memo in Japanese | A proceed, revise, or stop recommendation, with the recommended price and quantity, the blocking issues, who resolves them, and the next decision date. Review the memo and model with the producer. |
+
+The producer accepts the review when the deliverables and decision rationale have been reviewed. A revise or stop recommendation is a deliverable. If a quote or import confirmation is outstanding, identify it as a condition and state who needs to confirm it before a live sale. Quote storefront construction and any campaign execution separately.
 
 ## First Taiwan group-buy campaign
 
 [Flowcharts for ordering, logistics, payments, and partner roles](operating-model.md)
 
-**One producer, one Taiwanese import and retail partner, two organizers, and one tea tasting set.** Organizers recruit buyers through communities they already run, such as LINE groups. The Taiwanese retail partner manages confirmed orders and totals the eligible quantity at the deadline. If the total satisfies the supplier's minimum and the margin requirement, the partner places a bulk order, imports the goods commercially, and arranges domestic delivery. If the campaign falls short, the retail partner refunds paid orders under the published campaign terms.
+**One producer, one Taiwanese import and retail partner, two organizers, and one shelf-stable, single-ingredient tea SKU.** Organizers recruit buyers through communities they already run, such as LINE groups. The Taiwanese retail partner manages confirmed orders and totals the eligible quantity at the deadline. If eligible paid orders meet the published buyer threshold and set target, the retailer confirms the latest quote-backed economics and supply before placing a bulk order. The retailer imports the goods and arranges domestic delivery. If the campaign falls short, the retail partner refunds paid orders under the published campaign terms.
 
 | Participant | Main responsibilities |
 | --- | --- |
@@ -100,7 +117,7 @@ Producers can buy website development independently of any grant. Use the existi
 
 The Taiwan buyer's confirmed delivery completes the group-buy delivery service for that order. Customs release and receipt at the Taiwan hub are intermediate milestones. Keep failed deliveries open until resolved or refunded. The Taiwanese retail partner remains the buyer's contact for returns and refunds. Reconcile delivered, non-refunded sets for Seller Hub's operating fee.
 
-As a default commercial term, the Japanese producer bears the agreed third-party campaign expenses incurred after the campaign qualifies and additional costs resulting from a customs hold, such as storage, further inspection, or handling. Before launch, document the approved cost items and limits, how the importer or broker is paid or reimbursed, and who authorizes overruns. Agree separately on costs if the campaign never qualifies. The Taiwanese partner remains the importer.
+Under the proposed allocation, the Japanese producer bears the agreed third-party campaign expenses incurred after the campaign qualifies and additional costs resulting from a customs hold, such as storage, further inspection, or handling. Before launch, document the approved cost items and limits, how the importer or broker is paid or reimbursed, and who authorizes overruns. Agree separately on costs if the campaign never qualifies. The Taiwanese partner remains the importer.
 
 ### Illustrative campaign economics
 
@@ -119,15 +136,30 @@ These figures show a baseline for the Taiwanese retail partner before supplier q
 
 The example combines logistics costs. For quotes and settlements, record the lot-level international shipping cost separately from the order-level delivery costs in Taiwan. Record the international tracking number separately from the individual delivery tracking numbers.
 
-At TWD 9,600 in fixed costs, break-even is 80 sets. If the supplier's minimum order is 80 sets or less, a target of 100 sets yields TWD 2,400 after those costs. If variable costs rise by TWD 30 per set, break-even rises to 107 sets and 100 sets produce a TWD 600 loss. Set the campaign threshold from quotes using **the greater of the supplier's minimum order or break-even volume, plus an allowance for cancellations and similar changes**. Seller Hub measures its own profitability by subtracting labor, tools, and other costs from the TWD 55 operating fee.
+At TWD 9,600 in fixed costs, break-even is 80 sets. If the supplier's minimum order is 80 sets or less, a target of 100 sets yields TWD 2,400 after those costs. If variable costs rise by TWD 30 per set, break-even rises to 107 sets and 100 sets produce a TWD 600 loss. Use the higher of the supplier minimum and the applicable break-even volume from quotes, then add an allowance for cancellations. Apply the distinct-buyer minimum as a separate cutoff check. Calculate the retailer, producer, and Seller Hub contributions as separate views.
+
+**Seller Hub sensitivity.** An illustrative TWD 7,000 of fixed direct cost, including founder time, and TWD 10 of additional cost per set produce a break-even point of 156 delivered, non-refunded sets at the proposed TWD 55 fee. At 100 such sets the fee due is TWD 5,500 and Hub contribution is negative TWD 2,500. Adding the full TWD 2,500 as a fixed fee to the retailer would leave the same retailer scenario at negative TWD 100. Reprice, reduce operating effort, or change the campaign quantity based on partner quotes and measured effort. Keep feasibility and website revenue out of the operating contribution test. Treat these figures as planning assumptions.
 
 ## 90-day pilot
 
-Use the [Commerce AX product specification](commerce-ax-spec.md) to agree the spreadsheet baseline, decision owners, and the evidence to collect before starting the paid campaign.
+| Window | Work | Evidence for the next decision |
+| --- | --- | --- |
+| Days 1–30 | Interview up to 10 Japanese producers from a list of 20, qualify four, and send two scoped proposals. Check the route with Taiwanese retailer and broker candidates in parallel. | One producer accepts the quoted scope and pays for the feasibility review by the agreed milestone. Record the invoice, amount, and collection date. Before launching, confirm one import and retail partner, two existing organizers, stock, written SKU and cost inputs, data scope, and cancellation and refund terms. |
+| Days 31–60 | Run the first campaign when the route and economics are confirmed. Compare the same redacted retailer data in the spreadsheet and Seller Hub at cutoff and at settlement. | Record the authorized purchase decision, quote-to-actual contribution by party, unresolved issues, staff time and corrections, delivery and refunds, and the operating fee collected. |
+| Days 61–90 | Review the results with the producer and retailer. If the pilot supports a second run, quote it for the same SKU and agree one change. | Record a paid repeat order as defined below, commercially viable repeat terms, the change made, and a comparable outcome after delivery. Record unfinished follow-up as open at day 90. |
 
-1. **Win one paid website project.** Interview producers and secure at least one paid website project the producer can fund. Plan separately for grant-funded work to account for the decision timeline. Track actual work hours, gross margin, and interest in sales support.
-2. **Run the first paid group buy.** Agree on terms with the Taiwan partner and organizers and run the campaign through qualification, delivery, refunds, and settlement. Measure the cost of completed deliveries and time spent on support.
-3. **Run the second paid group buy.** Repeat with the same producer and organizers and test one action based on feedback from the first campaign. Use profitability, delivery quality, test results, and willingness to renew to assess a monthly service. [Market feedback MVP for producers](market-feedback-mvp.md)
+### Campaign economics and reconciliation
+
+1. **Before accepting orders.** Save the versioned, quote-backed budget. Record the published buyer minimum, the supplier minimum, conservative volume and refund scenarios, both operating parties' break-even quantities, and the funding and cost allocation for the campaign. If expected recurring contribution falls short for a party, revise the price, cost, or volume before proposing a repeat. Record any explicitly agreed first-pilot learning expenditure as such.
+2. **At cutoff.** Compare the distinct paid buyers, eligible sets, excluded orders, and estimated margin against the same-data spreadsheet. Record the inputs and their revision, time spent, discrepancies, resolution, and who made the purchase decision. Use the [cutoff procedure](campaign-cutoff.md) to prepare the confirmed quantity for the broker.
+3. **After delivery.** Reconcile deliveries, cancellations, and refunds by opaque order reference and resolve missing or inconsistent records with the retailer. Match charges to invoices and receipts. Record landed and last-mile costs, refunds, fee-eligible sets, Hub fees due and collected, and collection dates. Compare planned and actual results and identify the main variance drivers. Use the [settlement procedure](campaign-settlement.md).
+4. **Review three contributions.** Retailer contribution is collected sales after refunds and after retailer-borne expenses and the Hub fee. Producer contribution is wholesale proceeds less production and the producer's agreed net expenses. Hub operating contribution is its campaign fee less founder time at the agreed internal rate, translation, tools, and other direct costs. Record who ultimately bears each expense, and account for reimbursements and pass-through amounts on the same basis. Express each result in its source currency and document the exchange-rate date for any conversion.
+
+### What counts as a repeat order
+
+Offer the same producer and Taiwanese retail partner a second campaign for the same SKU, with its own scope, price, operating fee payer, and date. Keep the second campaign ID, SKU, dates, and priced scope, the retailer's dated purchase record with quantity and wholesale terms, and evidence of the campaign fee deposit or payment collected under the agreed terms. Track a written commitment as booked and count **paid repeat demand** when payment for the second campaign is collected. Record expressions of interest in the pipeline.
+
+Choose one change from the first campaign, such as adding clearer Traditional Chinese brewing instructions. Record the reason, owner, cost, comparison metric, and denominator before the repeat. For example, compare preparation-related inquiries per 100 delivered sets and contribution after the content change. Note differences in price, promotion, organizer, and season before attributing changes to the test. Continue recurring operations when the repeat is paid, results are reconciled, and the producer, retailer, and Hub have viable repeat terms. Consider monthly improvement support after the producer reviews the measured outcome. [Market feedback MVP for producers](market-feedback-mvp.md)
 
 ## Applying course frameworks
 

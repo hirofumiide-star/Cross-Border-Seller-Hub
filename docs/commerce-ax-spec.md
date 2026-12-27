@@ -4,7 +4,7 @@
 
 Help a Japanese producer and its Taiwanese retail partner decide whether a group-buy campaign can proceed, reconcile the confirmed quantity across organizations, and use delivery and customer feedback to decide what to change next. Start with one shelf-stable Japanese tea SKU, one producer, one Taiwanese import and retail partner, and two organizers. Use the [operating model](operating-model.md) for partner responsibilities and the [business plan](business-plan.md) for the paid pilot and unit economics.
 
-Shopify serves the storefront. The Taiwan retailer supplies the order, payment, refund, and delivery records. Seller Hub connects those records to campaign, stock, document, and settlement decisions. The producer starts with a storefront or campaign setup and evaluates ongoing sales improvement after a second paid campaign.
+Shopify serves the storefront. The Taiwan retailer supplies the order, payment, refund, and delivery records. Seller Hub connects those records to campaign, stock, document, and settlement decisions. The producer starts with the [paid Taiwan sales feasibility review](business-plan.md#paid-taiwan-sales-feasibility-review). The review provides the decision and quote evidence for a first campaign. Evaluate ongoing sales improvement after a second paid campaign.
 
 ## Workflow and decision ownership
 
@@ -27,8 +27,8 @@ Use the same redacted campaign inputs for a spreadsheet baseline and the Seller 
 | Was qualification correct? | Independent buyer, set, exclusion, and modeled contribution totals. Exercise exact-cutoff payments, duplicate buyers across organizers, canceled and refunded orders, shortfalls, and an invalid replacement file. |
 | Was the shipment handoff correct? | Compare the latest qualified quantity with both document totals. Verify the snapshot time with the retailer before issuing or acting on a handoff, and replace any earlier file. Verify that an invalid replacement clears the pending browser result. Log each discrepancy, owner, and resolution. |
 | Did coordination improve? | Staff minutes from receipt of a complete snapshot to decision and broker handoff, plus corrections and review time. Compare equivalent cases against the spreadsheet baseline. |
-| Was the campaign viable? | Compare the retailer’s actual contribution and Seller Hub’s direct operating contribution with the spreadsheet. Reconcile delivered, non-refunded sets, the calculated operating fee, actual fee collection, and pass-through charges as separate amounts. |
-| Is the service worth repeating? | A second paid campaign, one implemented producer action, a comparable outcome measure, and a renewal conversation. Treat the first result as one case and record changes in conditions between campaigns. |
+| Was the campaign viable? | Compare quote-backed budgets with the retailer's, producer's, and Seller Hub's actual contributions. Include founder time in Hub costs. Record delivered and non-refunded sets, fees due, fees collected, and pass-through charges. Compare the settlement calculation with the retailer's spreadsheet. |
+| Is the service worth repeating? | A second campaign for the same producer and SKU with written acceptance, the agreed fee and payer, and evidence of payment. Record one implemented change, its cost and denominator, and any differences in campaign conditions. See the [repeat-order evidence](business-plan.md#what-counts-as-a-repeat-order). |
 
 ## Implementation order
 
