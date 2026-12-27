@@ -35,11 +35,11 @@ function importer() {
 test('actual CLI fixture report imports with explicit sample labels and unknown freight', async () => {
   const { report } = await runFixture();
   const html = await importer().load(report);
-  assert.match(html, /架空のサンプル結果/);
+  assert.match(html, /Sample results/);
   assert.match(html, /#DEMO-1001/);
   assert.match(html, /DEMO-TRACK-0001/);
-  assert.match(html, /実績配送費<\/dt><dd>未取得/);
-  assert.doesNotMatch(html, /形式と一致しません/);
+  assert.match(html, /Actual freight cost<\/dt><dd>Unavailable/);
+  assert.doesNotMatch(html, /does not match the fulfillment demo format/);
 });
 
 test('missing-credentials report imports as unconfigured and never reads the network', async () => {
@@ -48,9 +48,9 @@ test('missing-credentials report imports as unconfigured and never reads the net
     () => { throw new Error('Network must not be called without credentials'); });
   assert.equal(result.exitCode, 2);
   const html = await importer().load(result.report);
-  assert.match(html, /接続未設定/);
-  assert.match(html, /注文の実行結果はまだありません/);
-  assert.doesNotMatch(html, /生成時にAPI応答を確認/);
+  assert.match(html, /Connection not configured/);
+  assert.match(html, /There are no order results yet/);
+  assert.doesNotMatch(html, /API response verified at report time/);
 });
 
 test('customer fields and forged freight totals are rejected and clear the old successful report', async () => {
@@ -60,12 +60,12 @@ test('customer fields and forged freight totals are rejected and clear the old s
   const privateReport = structuredClone(report);
   privateReport.orders[0].shippingAddress = { address1: 'Private address' };
   const privateHtml = await view.load(privateReport);
-  assert.match(privateHtml, /注文・商品・金額の形式に問題/);
+  assert.match(privateHtml, /The order, product, or amount format is invalid/);
   assert.doesNotMatch(privateHtml, /DEMO-TRACK-0001|Private address/);
   const pricedReport = structuredClone(report);
   pricedReport.orders[0].shipment.actualShippingCost = report.orders[0].shippingCharged;
   const priceHtml = await view.load(pricedReport);
-  assert.match(priceHtml, /出荷状況・追跡情報の形式が不正/);
+  assert.match(priceHtml, /Shipment or tracking details are invalid/);
 });
 
 test('product labels are escaped and multiple parcels remain visible', async () => {

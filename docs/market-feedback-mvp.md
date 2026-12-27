@@ -20,7 +20,7 @@ After each Taiwan group-buy campaign, producers review what sold, what affected 
 | 1. Purchase data and customer feedback | Translate and categorize survey responses, inquiries, and return reasons by campaign. Show verifiable anonymized evidence and the denominator alongside each product improvement proposal. |
 | 2. Co-purchases and bundles | Calculate co-purchases in campaigns where buyers could choose multiple SKUs. Use orders where both SKUs were available as the denominator. Record pooled demand, actual packing, and customer co-purchases separately. |
 | 3. Prices and costs | Timestamp public prices, exchange rates, and supplier quotes and record the terms. Recalculate margins and use comparable sales tests to assess prices. |
-| 4. AI search and GEO | Start with incoming traffic by group-buy organizer. On the brand site, use available referrer and UTM data to review product information in Traditional Chinese. Visitor prompts to AI services are outside the scope. [OpenAI FAQ on referral tracking](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq) |
+| 4. AI search and GEO | Compare manually checked AI answers and observable links or referrers with organizer-tagged traffic. Report qualified inquiries and retained orders where the retailer can verify their source. See the [AI search discovery specification](ai-search-discovery.md). |
 
 ## Data and decision-making
 
@@ -33,4 +33,4 @@ After each Taiwan group-buy campaign, producers review what sold, what affected 
 
 - Reproduce a successful campaign, an unsuccessful campaign, refunds, and completed deliveries with fictional data. Reconcile fees and margins without double counting.
 - The Japanese-language report identifies each measure's period, denominator, and source, and readers can check the underlying evidence in Traditional Chinese.
-- Track action approval, implementation, and the next campaign's results. For business validation, the producer pays for a second campaign, implements one action, and reviews its outcome.
+- Track action approval, implementation, and the next campaign's results. Use the [repeat-order evidence](business-plan.md#what-counts-as-a-repeat-order) to verify the second paid campaign. The producer implements one action and reviews its outcome.

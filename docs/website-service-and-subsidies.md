@@ -11,7 +11,7 @@ Program information checked on November 25, 2026. Confirm the location, applican
 | Handover | Confirm domain ownership and editing access. Provide a product information register, terms for using imagery, and instructions for site updates. |
 | Optional services | Photography, translation for additional SKUs, ordering and payments, Taiwan group-buy campaigns, and recurring reports. Specify scope and pricing for each. |
 
-Clarify the market development goal, target audience, and post-launch metrics up front. Initial revenue comes from the development fee the agency invoices to the producer. For a subsidized project, the producer applies, pays the expenses in accordance with the program, and receives the confirmed subsidy after the required process.
+Clarify the market development goal, target audience, and post-launch metrics up front. The agency invoices the development fee to the producer when they choose this package. Quote it separately from the [paid Taiwan sales feasibility review](business-plan.md#paid-taiwan-sales-feasibility-review). For a subsidized project, the producer applies, pays the expenses in accordance with the program, and receives the confirmed subsidy after the required process.
 
 ## Program examples
 
